@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Comic Sans MS', cursive;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(to top,#ffd6e8,#fff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* Main box */
+.container{
+  text-align:center;
+  padding:40px;
+  z-index:10;
+}
+
+/* Question */
+h1{
+  font-size:3rem;
+  color:#ff4d6d;
+  margin-bottom:30px;
+}
+
+/* Buttons */
+.btns{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+}
+
+button{
+  padding:15px 40px;
+  font-size:1.2rem;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+#no{
+  background:#444;
+  color:white;
+}
+
+/* CAT */
+.cat{
+  width:110px;
+  position:absolute;
+  animation:uPath 10s linear infinite alternate;
+}
+
+/* U SHAPE */
+@keyframes uPath{
+  0%{
+    top:20px;
+    left:20px;
+  }
+
+  30%{
+    top:80%;
+    left:20px;
+  }
+
+  65%{
+    top:80%;
+    left:90%;
+  }
+
+  100%{
+    top:20px;
+    left:90%;
+  }
+}
+
+/* Popup */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:100;
+}
+
+.popup-box{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  width:300px;
+}
+
+.popup-box img{
+  width:120px;
+  margin-bottom:15px;
+}
+
+.popup-box p{
+  font-size:1.2rem;
+  color:#ff4d6d;
+}
+
+.popup-box button{
+  margin-top:15px;
+  background:#ff4d6d;
+  color:white;
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+}
+
+/* speech */
+.meow{
+  position:absolute;
+  bottom:160px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  padding:10px 20px;
+  border-radius:20px;
+  animation:blink 2s infinite;
+}
+
+@keyframes blink{
+  0%,100%{opacity:0;}
+  50%{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Would you like to continue as my girl?</h1>
+
+  <div class="btns">
+    <button id="yes">YES</button>
+    <button id="no">NO</button>
+  </div>
+</div>
+
+<!-- SINGLE CAT -->
+<img class="cat" src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif">
+
+<div class="meow">Meow~ say YES 😽</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <p>Stupid, just verify your decision 😾</p>
+    <button onclick="closePopup()">Okay</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const popup = document.getElementById("popup");
+
+/* NO click popup */
+noBtn.onclick = ()=>{
+  popup.style.display="flex";
+}
+
+/* close popup */
+function closePopup(){
+  popup.style.display="none";
+}
+
+/* YES redirect */
+yesBtn.onclick = ()=>{
+  window.location.href="tree/index.html";
+}
+</script>
+
+</body>
+</html>

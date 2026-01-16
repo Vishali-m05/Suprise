@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Envelope</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f7f4f0;
+    font-family:Georgia,serif;
+}
+
+/* Envelope */
+.envelope{
+    width:66.6vw;
+    height:66.6vh;
+    background:#f7e3b6;
+    position:relative;
+    box-shadow:0 12px 25px rgba(0,0,0,0.25);
+    border-radius:8px;
+    transition:opacity .6s ease, transform .6s ease;
+}
+
+/* Flap */
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    background:#efd39a;
+}
+
+/* Seal */
+.seal{
+    position:absolute;
+    bottom:35%;
+    left:49%;
+    transform:translateX(-50%);
+    width:72px;
+    height:72px;
+    border-radius:50%;
+    border:none;
+    background:#7a3b1c;
+    color:#fff2d5;
+    font-size:14px;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,0.4);
+    transition:.3s;
+}
+
+.seal:hover{
+    transform:translateX(-50%) scale(1.1);
+}
+
+/* Fade animation */
+.fade{
+    opacity:0;
+    transform:scale(0.95);
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" id="env">
+    <div class="flap"></div>
+    <button class="seal" onclick="openLetter()">🐾</button>
+</div>
+
+<script>
+function openLetter(){
+    const env=document.getElementById("env");
+    env.classList.add("fade");
+
+    setTimeout(()=>{
+        window.location.href="letter.html";
+    },600); // wait for animation
+}
+</script>
+
+</body>
+</html>

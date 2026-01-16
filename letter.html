@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Letter</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{height:100vh;overflow:hidden;font-family:'Brush Script MT', cursive; background: linear-gradient(#f9f0e6,#f5e6c8); display:flex; justify-content:center; align-items:center;}
+
+/* LETTER */
+.letter{
+  width:70%; max-width:650px; background:#fdf7ec; padding:60px 50px; border-radius:8px;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.2), 0 20px 40px rgba(0,0,0,0.4);
+  position:relative; text-align:left;
+}
+
+.letter p{font-size:1.5rem; line-height:2.3rem; color:#3a2a1a;}
+
+/* Cute Button */
+.cute-btn{position:absolute; bottom:25px; right:30px; text-align:center; cursor:pointer; transition:0.4s;}
+.cute-btn span{font-size:2.2rem; display:block; animation:bounce 1.5s infinite;}
+.cute-btn small{font-size:1.1rem; letter-spacing:2px; color:#3a2a1a;}
+.cute-btn:hover{transform:scale(1.1);}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* POPUP */
+.popup{
+  position:fixed; inset:0; background:rgba(0,0,0,0.5);
+  display:flex; justify-content:center; align-items:center; opacity:0; pointer-events:none; transition:0.5s ease; z-index:100;
+}
+.popup.show{opacity:1; pointer-events:auto;}
+.popup-content{background:#fdf7ec; padding:40px 30px; border-radius:12px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+.popup-content p{font-size:1.4rem; margin-bottom:25px; color:#3a2a1a;}
+.popup-buttons{display:flex; justify-content:center; gap:20px;}
+.paw-btn{background:#b33939; color:white; border:none; padding:12px 25px; border-radius:50%; font-size:1.3rem; cursor:pointer; transition:0.3s; box-shadow:0 5px 10px rgba(0,0,0,0.2);}
+.paw-btn:hover{transform:scale(1.2) rotate(-10deg);}
+</style>
+</head>
+<body>
+
+<div class="letter">
+  <p>
+      My Dearest Love,<br><br>
+      A warm welcome to my girl,  
+      who accepted my love and made my life brighter.  
+      And today, it’s officially our first anniversary.  
+      <br><br>
+      Throughout this year,  
+      we shared countless emotions —  
+      laughter, tears, silence, dreams,  
+      and moments only we understand.  
+      <br><br>
+      Somewhere along the way,  
+      the words <b>"I"</b> and <b>"U"</b>  
+      softly transformed into <b>"US"</b>.  
+      <br><br>
+      Forever yours ❤️
+  </p>
+
+  <div class="cute-btn">
+    <span>🐱</span>
+    <small>Pamper me</small>
+  </div>
+</div>
+
+<!-- POPUP YES/NO -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <p>Before that, meow has to confirm that you are ready for this 🐾</p>
+    <div class="popup-buttons">
+      <button class="paw-btn" id="yes">🐾 Yes</button>
+      <button class="paw-btn" id="no">🐾 No</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const cuteBtn = document.querySelector(".cute-btn");
+const popup = document.getElementById("popup");
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+cuteBtn.addEventListener("click", ()=> popup.classList.add("show"));
+noBtn.addEventListener("click", ()=> popup.classList.remove("show"));
+yesBtn.addEventListener("click", ()=>{
+  popup.classList.remove("show");
+  document.querySelector(".letter").style.transform="translateY(-150%)";
+  document.querySelector(".letter").style.transition="1s ease";
+  setTimeout(()=> window.location.href = "auth.html", 1200);
+});
+</script>
+
+</body>
+</html>
